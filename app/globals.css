@@ -1,15 +1,25 @@
 @import "tailwindcss";
 
+@theme {
+  /* Tokyo Revengers Color Palette */
+  --color-tokyo-black: #0a0a0a;
+  --color-tokyo-red: #dc2626;
+  --color-tokyo-gold: #fbbf24;
+  --color-tokyo-red-light: #ef4444;
+  --color-tokyo-red-dark: #991b1b;
+  
+  /* Pachislot Machine Colors */
+  --color-machine-frame: #1a1a1a;
+  --color-machine-accent: #ffd700;
+  --color-machine-glow: #ff0000;
+  
+  --animate-spin-slow: spin 3s linear infinite;
+  --animate-pulse-fast: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,7 +30,74 @@
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Custom Scrollbar for Webkit */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+  border-radius: 5px;
+  border: 2px solid #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+}
+
+/* Pachislot Frame Effect */
+.pachislot-frame {
+  position: relative;
+  border: 3px solid #2a2a2a;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.1),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+    0 4px 20px rgba(220, 38, 38, 0.3);
+}
+
+.pachislot-frame::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(45deg, #fbbf24, #dc2626, #fbbf24);
+  border-radius: 16px;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+/* Gold Accent */
+.gold-accent {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(251, 191, 36, 0.5);
+}
+
+/* Red Glow Effect */
+.red-glow {
+  box-shadow: 
+    0 0 20px rgba(220, 38, 38, 0.5),
+    0 0 40px rgba(220, 38, 38, 0.3),
+    inset 0 0 20px rgba(220, 38, 38, 0.1);
+}
+
+/* Smooth Transitions */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
